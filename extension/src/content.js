@@ -259,7 +259,7 @@
       var allow = el("button", "deai-btn deai-btn--quiet", "Never hide " + (post._deaiCompany ? author : author.split(" ")[0]));
       allow.type = "button";
       allow.title = "Always show posts from " + author;
-      allow.addEventListener("click", function () {
+      allow._deaiClick = (function () {
         var list = settings.allowAuthors.concat([author]);
         chrome.storage.sync.set({ allowAuthors: list }); // the feed refreshes itself when settings change
       });
@@ -267,13 +267,13 @@
     }
     panel.appendChild(foot);
 
-    whyBtn.addEventListener("click", function () {
+    whyBtn._deaiClick = (function () {
       var open = panel.hidden;
       panel.hidden = !open;
       whyBtn.setAttribute("aria-expanded", String(open));
     });
 
-    showBtn.addEventListener("click", function () {
+    showBtn._deaiClick = (function () {
       var revealing = !bar.classList.contains("deai-bar--revealed");
       bar.classList.toggle("deai-bar--revealed", revealing);
       post.classList.toggle("deai-folded", !revealing);
@@ -423,6 +423,25 @@
     }
     if (msg.type === "pageReport") reply({ text: report() });
   });
+
+  // deai's own buttons listen at the very top of the page, before LinkedIn does.
+  // LinkedIn catches clicks inside a post (to open it) and can stop them before
+  // they reach a button in there; this way "Show post", "Why?" and "Never hide"
+  // always work, and LinkedIn never sees clicks that were meant for deai.
+  function ownButton(e) {
+    var b = e.target && e.target.closest && e.target.closest(".deai-bar button");
+    return b && b._deaiClick ? b : null;
+  }
+  ["pointerdown", "mousedown", "pointerup", "mouseup"].forEach(function (type) {
+    window.addEventListener(type, function (e) { if (ownButton(e)) e.stopPropagation(); }, true);
+  });
+  window.addEventListener("click", function (e) {
+    var b = ownButton(e);
+    if (!b) return;
+    e.stopPropagation();
+    e.preventDefault();
+    b._deaiClick();
+  }, true);
 
   // ---------- start ----------
 
