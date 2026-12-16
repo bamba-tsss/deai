@@ -360,6 +360,40 @@
     Array.prototype.slice.call(el.children, 0, 8).forEach(function (c) { skeleton(c, depth + 1, budget, lines); });
   }
 
+  // Layout facts for scroll and spacing bugs: sizes and shapes only, never text.
+  function describe(el) {
+    if (!el || el.nodeType !== 1) return "(none)";
+    var cs = getComputedStyle(el), cls = typeof el.className === "string" ? el.className.trim().split(/\s+/).slice(0, 4).join(".") : "";
+    return "<" + el.tagName.toLowerCase() + (cls ? "." + anon(cls) : "") + "> display:" + cs.display + " position:" + cs.position +
+      " height:" + Math.round(el.getBoundingClientRect().height) + (el.dataset.deai ? " deai:" + el.dataset.deai : "") +
+      (el.classList.contains("deai-bar") ? " (deai bar)" : "");
+  }
+  function layoutFacts(posts) {
+    var out = [], se = document.scrollingElement || document.documentElement;
+    out.push("page: scrollHeight " + se.scrollHeight + " · window " + innerHeight + " · scrolled " + Math.round(se.scrollTop));
+    var scrollers = [];
+    document.querySelectorAll("body *").forEach(function (el) {
+      if (scrollers.length >= 5 || el.scrollHeight <= el.clientHeight + 50) return;
+      var oy = getComputedStyle(el).overflowY;
+      if (oy === "auto" || oy === "scroll") scrollers.push(el);
+    });
+    out.push("inner scroll areas: " + (scrollers.length ? "" : "none"));
+    scrollers.forEach(function (el) { out.push("  " + describe(el) + " · scrollHeight " + el.scrollHeight + " · clientHeight " + el.clientHeight + " · scrolled " + Math.round(el.scrollTop)); });
+    var last = posts[posts.length - 1];
+    if (!last) return out.join("\n");
+    var list = last.parentElement;
+    out.push("post list: " + describe(list) + " · " + (list ? list.children.length : 0) + " children");
+    out.push("post list's parent: " + describe(list && list.parentElement));
+    out.push("last children of the post list:");
+    if (list) Array.prototype.slice.call(list.children, -8).forEach(function (c) { out.push("  " + describe(c) + " · first child: " + describe(c.firstElementChild)); });
+    out.push("after the post list:");
+    var n = list && list.nextElementSibling, k = 0;
+    while (n && k++ < 4) { out.push("  " + describe(n)); n = n.nextElementSibling; }
+    var up = list && list.parentElement && list.parentElement.nextElementSibling; k = 0;
+    while (up && k++ < 3) { out.push("  (one level up) " + describe(up)); up = up.nextElementSibling; }
+    return out.join("\n");
+  }
+
   function report() {
     var posts = findPosts();
     var root = posts[0] || document.querySelector("main, [role='main']") || document.body;
@@ -372,6 +406,9 @@
       "",
       "selector matches:",
       Object.keys(hits).map(function (k) { return "  " + hits[k] + "  " + k; }).join("\n"),
+      "",
+      "layout:",
+      layoutFacts(posts),
       "",
       "page structure (" + (posts[0] ? "first post" : "main area, no post found") + "; no text, names or numbers):",
       lines.join("\n")

@@ -58,17 +58,23 @@
   }
   function loadMore() { var html = ""; for (var i = 0; i < 10; i++) html += post(); feed.insertAdjacentHTML("beforeend", html); loads++; }
   loadMore(); loadMore();
+  // ?allai=1: after the first page, every new post is about AI (a bad day on LinkedIn).
+  if (/allai=1/.test(location.search)) TEXTS = ["Agentic AI is changing everything. 7 ways LLMs will transform your workflow. 🚀", "I asked ChatGPT and Claude to build my startup with AI agents. Here's what the LLM did."];
   // Infinite scroll, the way most feeds do it: watch a marker at the bottom.
   // ?trigger=last watches the last post instead (many real feeds do this).
   var byLast = /trigger=last/.test(location.search);
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
+      // Default: one fixed marker that only fires when it ENTERS view (most real feeds).
+      if (!byLast) { setTimeout(loadMore, 200); return; }
       io.unobserve(e.target);
-      setTimeout(function () { loadMore(); if (byLast) io.observe(feed.lastElementChild); else io.observe(more); }, 200);
+      setTimeout(function () { loadMore(); if (byLast) io.observe(lastTarget()); else io.observe(more); }, 200);
     });
   }, { rootMargin: "300px" });
-  if (byLast) { TEXTS.push("Our new AI agent writes LLM prompts for your AI agents. Agentic AI is here."); io.observe(feed.lastElementChild); } else io.observe(more);
+  // ?inner=1: watch the card inside the last post's wrapper, not the wrapper itself.
+  function lastTarget() { var el = feed.lastElementChild; return /inner=1/.test(location.search) && el.firstElementChild ? el.firstElementChild : el; }
+  if (byLast) { TEXTS.push("Our new AI agent writes LLM prompts for your AI agents. Agentic AI is here."); io.observe(lastTarget()); } else io.observe(more);
   // Measure: posts loaded, and how long the page was frozen.
   var blocked = 0, worst = 0;
   try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { blocked += e.duration; worst = Math.max(worst, e.duration); }); }).observe({ entryTypes: ["longtask"] }); } catch (e) {}
