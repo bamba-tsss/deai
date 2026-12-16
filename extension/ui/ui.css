@@ -4,7 +4,7 @@
    No shadows, no gradients: things look cut out and placed, not rendered.
    Rule of thumb: black is for doing (buttons, outlines), colour is for meaning (stickers, reasons). */
 
-@font-face { font-family: "deai display"; font-weight: 900; src: local("Archivo ExtraCondensed Black"), local("ArchivoExtraCondensed-Black"), local("HelveticaNeue-CondensedBlack"), local("Helvetica Neue Condensed Black"), local("AvenirNextCondensed-Heavy"); }
+@font-face { font-family: "deai display"; font-weight: 900; font-stretch: 62%; font-display: swap; src: url("fonts/deai-display.woff2") format("woff2"), local("Archivo ExtraCondensed Black"), local("ArchivoExtraCondensed-Black"), local("HelveticaNeue-CondensedBlack"), local("Helvetica Neue Condensed Black"), local("AvenirNextCondensed-Heavy"); }
 
 :root {
   /* paper and ink */
@@ -98,9 +98,10 @@ code { font-family: var(--mono); font-size: 0.86em; padding: 1px 6px; border-rad
 .wordmark { display: inline-flex; align-items: center; gap: 7px; font: 900 24px/1 var(--display); text-transform: lowercase; letter-spacing: 0; color: var(--ink); }
 
 /* ---------- stickers (labels with meaning) ---------- */
-.sticker { display: inline-flex; align-items: center; gap: 4px; padding: 1px 9px; border: 1px solid var(--sticker-ink); border-radius: 999px; background: var(--butter); color: var(--sticker-ink); font: 700 11px/18px var(--sans); letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
+.sticker { display: inline-flex; align-items: center; gap: 4px; padding: 1px 9px; border: 1px solid var(--sticker-ink); border-radius: 999px; background: var(--flamingo); color: var(--sticker-ink); font: 700 11px/18px var(--sans); letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
 .sticker--sprout { background: var(--sprout); }
 .sticker--lilac { background: var(--lilac); }
+.sticker--butter { background: var(--butter); }
 .sticker--tomato { background: var(--tomato); }
 .sticker--plain { background: var(--card); color: var(--ink); border-color: var(--line); }
 .sticker--tilt { transform: rotate(-3deg); }
@@ -161,7 +162,7 @@ code { font-family: var(--mono); font-size: 0.86em; padding: 1px 6px; border-rad
 .choice-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 700; }
 .choice-meta { margin-left: auto; color: var(--ink-2); font-weight: 500; font-size: 12.5px; white-space: nowrap; }
 .choice-body { display: block; margin-top: 3px; color: var(--ink-2); font-size: 13px; }
-.badge { display: inline-block; padding: 0 8px; border: 1px solid var(--sticker-ink); border-radius: 999px; background: var(--butter); color: var(--sticker-ink); font: 700 10.5px/18px var(--sans); letter-spacing: 0.04em; text-transform: uppercase; transform: rotate(-3deg); }
+.badge { display: inline-block; padding: 0 8px; border: 1px solid var(--sticker-ink); border-radius: 999px; background: var(--flamingo); color: var(--sticker-ink); font: 700 10.5px/18px var(--sans); letter-spacing: 0.04em; text-transform: uppercase; transform: rotate(-3deg); }
 
 /* ---------- fields ---------- */
 .field { display: grid; gap: 6px; }
