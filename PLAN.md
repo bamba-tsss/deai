@@ -107,13 +107,13 @@ You've never run one, so here's the minimum that works:
 
 | Piece | What it is | Status |
 |---|---|---|
-| Public GitHub repo | `deai` under your account | to create |
+| Public GitHub repo | [bamba-tsss/deai](https://github.com/bamba-tsss/deai) | done |
 | [`LICENSE`](LICENSE) | MIT: anyone can use, fork, contribute | done |
 | [`README.md`](README.md) | What it is, install, screenshots | done (screens later) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to help, in plain steps | done |
 | Issue templates | "Selector broke", "Missed an AI post", "Wrongly hid a post" | done |
-| `good first issue` label | Small tasks for newcomers | when repo exists |
-| GitHub Discussions | Place for ideas without cluttering issues | turn on in repo settings |
+| `good first issue` label | Small tasks for newcomers | done |
+| GitHub Discussions | Place for ideas without cluttering issues | done |
 
 **The best community hook:** the *signals*. Anyone can add an "AI-ism" to
 [`extension/src/signals.js`](extension/src/signals.js) (a phrase like
@@ -167,7 +167,7 @@ Then in a Claude Code session in this folder: `/gsp-start`.
 
 **v0.3: public**
 - [ ] Brand + icon with GSP
-- [ ] GitHub repo public, issues + Discussions on
+- [x] GitHub repo public, issues + Discussions on
 - [ ] Post about it on LinkedIn (yes, the irony is the marketing)
 
 **v0.4: store**

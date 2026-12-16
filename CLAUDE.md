@@ -25,4 +25,4 @@ a developer, so explain changes in plain words.
   and this is a cheap classification task. Defaults for other providers live in
   `src/settings.js`; check their current model names before a release.
 - Visuals: GSP (`get-shit-pretty`) skills, output in `.design/`.
-- Not a git repo yet. Ask before creating the GitHub repo or pushing anything public.
+- Public repo: https://github.com/bamba-tsss/deai (branch `main`). Everything pushed is public: ask Breno before each push.
