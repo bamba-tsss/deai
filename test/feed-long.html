@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>deai test feed (long, infinite scroll)</title>
+  <link rel="stylesheet" href="../extension/src/content.css">
+  <!-- A long feed with made-up class names, deep markup (like LinkedIn's) and
+       infinite scroll: new posts load when the bottom marker comes into view.
+       Use it to check deai never slows the page down or stops it loading. -->
+  <style>
+    body { font: 14px/1.5 -apple-system, system-ui, sans-serif; background: #f4f2ee; margin: 0; }
+    .shell { display: grid; grid-template-columns: 220px 560px 300px; gap: 24px; justify-content: center; padding: 24px; }
+    .side div { background: #fff; border-radius: 8px; padding: 8px; margin-bottom: 6px; font-size: 12px; }
+    .p0 { background: #fff; border-radius: 8px; box-shadow: 0 0 0 1px rgba(140,140,140,.2); padding: 12px 16px; margin-bottom: 8px; }
+    .p1 { display: flex; gap: 10px; align-items: center; } .p1 img { width: 48px; height: 48px; border-radius: 50%; background: #bbb; }
+    .p2 { margin: 10px 0; } .p3 { display: flex; gap: 6px; } .p3 button { border: 0; background: #f2f2f2; border-radius: 4px; padding: 4px 8px; }
+    .c0 { font-size: 12px; color: #555; padding: 4px 0 4px 24px; }
+    #more { padding: 24px; text-align: center; color: #666; }
+    #stats { position: fixed; top: 8px; left: 8px; background: #000; color: #fff; font: 12px/1.4 ui-monospace, monospace; padding: 6px 8px; border-radius: 6px; z-index: 9; }
+  </style>
+  <script src="chrome-stub.js"></script>
+</head>
+<body>
+<div id="stats">loading…</div>
+<div class="shell">
+  <aside class="side" id="left"></aside>
+  <main><div id="feed"></div><div id="more">Loading more posts…</div></main>
+  <aside class="side" id="right"></aside>
+</div>
+<script>
+  // Busy side columns, like LinkedIn's: lots of small blocks that are not posts.
+  for (var i = 0; i < 60; i++) {
+    left.insertAdjacentHTML("beforeend", "<div><span>Group " + i + "</span> <button>Join</button></div>");
+    right.insertAdjacentHTML("beforeend", "<div><b>News " + i + "</b><p>Something happened in the industry today, read more.</p><button>Follow</button></div>");
+  }
+  var TEXTS = [
+    "Last week I finally finished restoring my grandfather's old bike. It took me almost a year of weekends.",
+    "Agentic AI is changing everything. Here are 7 ways LLMs will transform your workflow in 2027. 🚀",
+    "We're hiring a senior product designer in Lisbon. You'd work with a small team on our booking flow.",
+    "I asked ChatGPT to write my performance review and honestly it nailed it. Here's what I learned.",
+    "Our bakery turns 10 today. Thank you to everyone who came for bread and stayed for the coffee.",
+    "Claude and Gemini both failed this test. The OpenAI model got it in 3 tries. Thread below."
+  ];
+  var n = 0, loads = 0;
+  function post() {
+    var t = TEXTS[n % TEXTS.length], comments = "";
+    // Deep markup: comments and wrappers, so each post has a few hundred nodes.
+    for (var c = 0; c < 12; c++) comments += "<div class='c0'><div><div><span><a href='/in/c" + c + "'>Commenter " + c + "</a></span></div><div><span>Nice one, thanks for sharing this with us.</span></div><div><button>Like</button><button>Reply</button></div></div></div>";
+    n++;
+    return "<div class='p0'><div><div class='p1'><a href='/in/u" + n + "'><img alt=''></a><div><a href='/in/u" + n + "'>Person " + n + "</a><div>Job title · " + n + "h</div></div></div>"
+      + "<div class='p2'><div><span>" + t + " (post " + n + ")</span></div></div>"
+      + "<div class='p3'><button>Like</button><button>Comment</button><button>Repost</button><button>Send</button></div>"
+      + "<div>" + comments + "</div></div></div>";
+  }
+  function loadMore() { var html = ""; for (var i = 0; i < 10; i++) html += post(); feed.insertAdjacentHTML("beforeend", html); loads++; }
+  loadMore(); loadMore();
+  // Infinite scroll, the way most feeds do it: watch a marker at the bottom.
+  // ?trigger=last watches the last post instead (many real feeds do this).
+  var byLast = /trigger=last/.test(location.search);
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      setTimeout(function () { loadMore(); if (byLast) io.observe(feed.lastElementChild); else io.observe(more); }, 200);
+    });
+  }, { rootMargin: "300px" });
+  if (byLast) { TEXTS.push("Our new AI agent writes LLM prompts for your AI agents. Agentic AI is here."); io.observe(feed.lastElementChild); } else io.observe(more);
+  // Measure: posts loaded, and how long the page was frozen.
+  var blocked = 0, worst = 0;
+  try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { blocked += e.duration; worst = Math.max(worst, e.duration); }); }).observe({ entryTypes: ["longtask"] }); } catch (e) {}
+  setInterval(function () {
+    stats.textContent = "posts loaded " + n + " · folded " + document.querySelectorAll(".deai-bar").length + " · page frozen " + Math.round(blocked) + "ms total, worst " + Math.round(worst) + "ms";
+    window.deaiStats = { posts: n, folded: document.querySelectorAll(".deai-bar").length, blocked: Math.round(blocked), worst: Math.round(worst) };
+  }, 500);
+</script>
+<script src="../extension/src/settings.js"></script>
+<script src="../extension/src/signals.js"></script>
+<script src="../extension/src/detect.js"></script>
+<script src="../extension/src/selectors.js"></script>
+<script src="../extension/src/content.js"></script>
+</body>
+</html>

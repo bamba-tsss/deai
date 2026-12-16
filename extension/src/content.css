@@ -2,8 +2,16 @@
    It borrows LinkedIn's own colour variables, so it matches light and dark mode,
    and its card shape, so it sits quietly in the feed. */
 
+/* Hidden posts shrink to nothing but stay on the page. Never display: none:
+   feeds load more posts when the last post scrolls into view, and a post with
+   display: none never does, so the feed would stop loading. */
 .deai-gone,
-.deai-folded { display: none !important; }
+.deai-folded {
+  height: 0 !important; min-height: 0 !important; max-height: 0 !important;
+  margin: 0 !important; padding: 0 !important; border: 0 !important;
+  overflow: hidden !important; box-shadow: none !important;
+  visibility: hidden !important; /* invisible, unfocusable, skipped by screen readers */
+}
 
 .deai-bar {
   --deai-bg: var(--color-background-container, #fff);
