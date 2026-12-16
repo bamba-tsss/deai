@@ -7,6 +7,10 @@
    display: none never does, so the feed would stop loading. */
 .deai-gone,
 .deai-folded {
+  /* block, so the height rules apply even when the page wraps posts in
+     inline or display: contents elements (otherwise: big empty gaps) */
+  display: block !important;
+  contain-intrinsic-size: none !important;
   height: 0 !important; min-height: 0 !important; max-height: 0 !important;
   margin: 0 !important; padding: 0 !important; border: 0 !important;
   overflow: hidden !important; box-shadow: none !important;

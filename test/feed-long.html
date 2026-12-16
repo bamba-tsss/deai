@@ -47,10 +47,14 @@
     // Deep markup: comments and wrappers, so each post has a few hundred nodes.
     for (var c = 0; c < 12; c++) comments += "<div class='c0'><div><div><span><a href='/in/c" + c + "'>Commenter " + c + "</a></span></div><div><span>Nice one, thanks for sharing this with us.</span></div><div><button>Like</button><button>Reply</button></div></div></div>";
     n++;
-    return "<div class='p0'><div><div class='p1'><a href='/in/u" + n + "'><img alt=''></a><div><a href='/in/u" + n + "'>Person " + n + "</a><div>Job title · " + n + "h</div></div></div>"
+    // ?wrap=1: each post sits in a custom element, which browsers show "inline"
+    // by default (like many modern feeds). Height rules don't apply to inline elements.
+    var open = /wrap=1/.test(location.search) ? "<feed-post><div class='p0'><div>" : "<div class='p0'><div>";
+    var close = /wrap=1/.test(location.search) ? "</div></div></feed-post>" : "</div></div>";
+    return open + "<div class='p1'><a href='/in/u" + n + "'><img alt=''></a><div><a href='/in/u" + n + "'>Person " + n + "</a><div>Job title · " + n + "h</div></div></div>"
       + "<div class='p2'><div><span>" + t + " (post " + n + ")</span></div></div>"
       + "<div class='p3'><button>Like</button><button>Comment</button><button>Repost</button><button>Send</button></div>"
-      + "<div>" + comments + "</div></div></div>";
+      + "<div>" + comments + "</div>" + close;
   }
   function loadMore() { var html = ""; for (var i = 0; i < 10; i++) html += post(); feed.insertAdjacentHTML("beforeend", html); loads++; }
   loadMore(); loadMore();
