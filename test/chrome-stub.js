@@ -34,7 +34,7 @@
     runtime: {
       // Pages can call window.deaiAsk({type: "pageReport"}) to talk to content.js.
       onMessage: { addListener: function (fn) { window.deaiAsk = function (m) { var out; fn(m, {}, function (r) { out = r; }); return out; }; } },
-      getManifest: function () { return { version: "0.2.0" }; },
+      getManifest: function () { return { version: "0.2.1" }; },
       getURL: function (p) { return "/extension/" + p; },
       sendMessage: function (msg) {
         if (msg.type === "testConnection") {

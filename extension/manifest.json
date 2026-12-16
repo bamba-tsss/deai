@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "deai: a more human LinkedIn",
   "short_name": "deai",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Hides LinkedIn posts about AI and posts written by AI. Yes, it can use AI to do it. We know. Open source, your key or none.",
   "permissions": [
     "storage"
