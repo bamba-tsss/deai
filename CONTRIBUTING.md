@@ -81,7 +81,8 @@ one it should *not* catch. That's what keeps deai fair to real people.
 
 ## Design
 
-deai is used by people who care about craft, so the bar is high. The design
+deai is used by people who care about craft, so the bar is high. Start with the
+one-page [brand guide](BRAND.md): what each colour means, sticker rules, voice. The design
 system lives in [`extension/ui/ui.css`](extension/ui/ui.css) (tokens and components)
 and [`extension/ui/screens.css`](extension/ui/screens.css) (layouts). Please reuse
 those tokens rather than adding new colours or sizes, check light and dark mode,

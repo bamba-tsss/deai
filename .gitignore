@@ -4,3 +4,8 @@ node_modules/
 *.crx
 *.pem
 .claude/settings.local.json
+# GSP design skills (installed locally, not part of deai)
+.claude/*
+!.claude/launch.json
+# GSP design working files (process docs, kept local)
+.design/

@@ -1,4 +1,4 @@
-# deai
+# <img src="extension/icons/icon.svg" width="40" alt=""> deai
 
 **Fewer robots. More people.** deai is a free, open-source browser extension that
 folds away two kinds of LinkedIn posts: the ones *about* AI, and the ones *written by* AI.
@@ -126,8 +126,8 @@ This is a community project and the easiest contributions need no coding experie
 - **deai stopped working?** LinkedIn probably changed its page. The fix usually
   goes in [`extension/src/selectors.js`](extension/src/selectors.js).
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started, and [PLAN.md](PLAN.md)
-for where the project is going.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started, [BRAND.md](BRAND.md) for how
+deai looks and sounds, and [PLAN.md](PLAN.md) for where the project is going.
 
 ## License
 

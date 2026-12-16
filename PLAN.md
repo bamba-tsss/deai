@@ -155,7 +155,7 @@ Then in a Claude Code session in this folder: `/gsp-start`.
 - [x] Redesigned popup, settings and in-feed bar; light + dark; keyboard accessible
 - [x] Toolbar counter, "Never hide [name]", placeholder icon
 - [ ] Try it on your own LinkedIn feed; fix selectors if needed
-- [ ] Brand identity with GSP to replace the placeholder look and icon
+- [x] Brand identity with GSP: folded-sticker icon, owned palette, Archivo, [BRAND.md](BRAND.md)
 
 **v0.1: works on my machine** (done)
 - [x] Extension skeleton (Manifest V3, works in Chrome, Brave, Edge, Arc)
@@ -166,7 +166,7 @@ Then in a Claude Code session in this folder: `/gsp-start`.
 - [ ] Try it on your own LinkedIn feed, fix the selectors if needed
 
 **v0.3: public**
-- [ ] Brand + icon with GSP
+- [x] Brand + icon with GSP
 - [x] GitHub repo public, issues + Discussions on
 - [ ] Post about it on LinkedIn (yes, the irony is the marketing)
 
