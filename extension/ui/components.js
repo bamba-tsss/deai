@@ -228,13 +228,17 @@ function deaiConnect(opts) {
         connectBtn.disabled = !keyInput.value.trim();
         status.innerHTML = "";
         if (guess && guess !== current) {
-          var v = keyInput.value;
-          selectCard(guess);
-          renderPanel(v);
-          panel.querySelector(".connect-status").appendChild(
-            deaiStatus("hint", "That looks like " + (guess === "openai" ? "an" : "a") + " " + DEAI_PROVIDERS[guess].name + " key, so we switched to " + DEAI_PROVIDERS[guess].name + ".")
-          );
-          panel.querySelector("input.input--mono").focus();
+          // Stay on the service the person picked; explain the mismatch and offer to switch.
+          var v = keyInput.value, other = DEAI_PROVIDERS[guess];
+          var here = p.keyPlaceholder ? " " + p.name + " keys start with " + p.keyPlaceholder.replace("…", "") + "." : "";
+          connectBtn.disabled = true;
+          status.appendChild(deaiStatus("hint",
+            "That’s " + (/^[AEIOU]/.test(other.name) ? "an " : "a ") + other.name + " key, not " + (/^[AEIOU]/.test(p.name) ? "an " : "a ") + p.name + " one." + here,
+            h("button", { class: "btn btn--sm", type: "button", text: "Use " + other.name + " instead", onclick: function () {
+              selectCard(guess);
+              renderPanel(v);
+              panel.querySelector("input.input--mono").focus();
+            } })));
         }
       });
       connectBtn.disabled = !keyValue;
