@@ -64,5 +64,13 @@ Agree? 👇</div>
 <script src="../extension/src/detect.js"></script>
 <script src="../extension/src/selectors.js"></script>
 <script src="../extension/src/content.js"></script>
+<script>
+  // feed.html#why opens the first "Why?" panel (used for README screenshots).
+  if (location.hash === "#why") document.getElementById("note").style.display = "none";
+  if (location.hash === "#why") setTimeout(function () {
+    var b = Array.prototype.find.call(document.querySelectorAll(".deai-bar button"), function (x) { return /why/i.test(x.textContent); });
+    if (b) b.click();
+  }, 800);
+</script>
 </body>
 </html>

@@ -3,6 +3,8 @@
 (function () {
   var KEY = "deai-preview-store";
   var store = JSON.parse(localStorage.getItem(KEY) || '{"sync":{},"local":{}}');
+  // Match the fake page status below (4 hidden), so the popup's header agrees with it.
+  if (!store.local.stats) store.local.stats = { day: new Date().toISOString().slice(0, 10), hidden: 4 };
   var listeners = [];
   function persist() { localStorage.setItem(KEY, JSON.stringify(store)); }
   function clone(o) { return JSON.parse(JSON.stringify(o || {})); }

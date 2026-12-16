@@ -5,6 +5,8 @@ folds away two kinds of LinkedIn posts: the ones *about* AI, and the ones *writt
 
 **[⬇ Download deai](https://github.com/bamba-tsss/deai/releases/latest/download/deai.zip)** · free · no account · works without an AI key · [how to install (1 minute)](#install)
 
+<img src="docs/screenshots/welcome.png" alt="deai's welcome page: 'Fewer robots. More people.', the two dials, and a live preview of which posts get hidden">
+
 Yes, we see the irony. deai was built with AI, can use AI, and exists to hide AI.
 At least this one works for you, and it will never post a carousel.
 
@@ -26,7 +28,19 @@ It keeps working as you scroll: new posts are checked as LinkedIn loads them.
 
 Works in Chrome, Brave, Edge, Arc, Opera and any Chromium browser.
 
-> Screenshots coming soon.
+### What it looks like
+
+**In your feed:** hidden posts fold into a slim bar that says why.
+
+<img src="docs/screenshots/feed.png" width="580" alt="Three hidden posts in the feed, labelled About AI, Reads like AI and AI trace found, one with its Why? panel open">
+
+**The toolbar popup**, in light and dark mode: the dials, plus what deai did on this page.
+
+<img src="docs/screenshots/popup.png" width="290" alt="deai popup in light mode"> <img src="docs/screenshots/popup-dark.png" width="290" alt="deai popup in dark mode">
+
+**Settings:** the same dials, and the AI service you choose (or none).
+
+<img src="docs/screenshots/options.png" width="580" alt="deai settings page with the filters and the choice of AI service">
 
 ## How it decides
 
