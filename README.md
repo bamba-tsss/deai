@@ -3,6 +3,8 @@
 **Fewer robots. More people.** deai is a free, open-source browser extension that
 folds away two kinds of LinkedIn posts: the ones *about* AI, and the ones *written by* AI.
 
+**[⬇ Download deai](https://github.com/bamba-tsss/deai/releases/latest/download/deai.zip)** · free · no account · works without an AI key · [how to install (1 minute)](#install)
+
 Yes, we see the irony. deai was built with AI, can use AI, and exists to hide AI.
 At least this one works for you, and it will never post a carousel.
 
@@ -87,21 +89,42 @@ detector. It will sometimes be wrong, which is why every hidden post can be open
 
 Full text: [PRIVACY.md](PRIVACY.md).
 
-## Install (for now, from source)
+## Install
 
-1. Download this repository (green **Code** button → **Download ZIP**) and unzip it.
-2. Open `chrome://extensions` (in Brave: `brave://extensions`).
-3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and pick the `extension` folder.
-5. A welcome page opens: pick your dials, choose basic or smart check, done.
+deai isn't in the Chrome Web Store yet, so it takes one extra step. About a minute:
 
-**Change settings later:** click the deai icon in the toolbar (pin it from the puzzle-piece
-menu), then **Settings**.
+1. **[Download deai.zip](https://github.com/bamba-tsss/deai/releases/latest/download/deai.zip)** and unzip it.
+   You get a folder called `deai`. Move it somewhere it can stay (Documents is fine):
+   the browser runs deai from that folder, so don't delete it.
+2. Open your extensions page. Copy this into the address bar:
 
-**Update:** download the new version, replace the folder, then click the reload arrow
-on deai in `brave://extensions` (or `chrome://extensions`) and reload LinkedIn.
+   | Browser | Address |
+   |---|---|
+   | Chrome, Arc | `chrome://extensions` |
+   | Brave | `brave://extensions` |
+   | Edge | `edge://extensions` |
+   | Opera | `opera://extensions` |
 
-A Chrome Web Store version is planned.
+3. Turn on **Developer mode** (a switch, top right; on the left in Edge).
+4. Click **Load unpacked** and pick the `deai` folder.
+5. A welcome page opens: pick your dials, done. Pin deai from the puzzle-piece menu
+   so you can see what it hid.
+
+Then open LinkedIn (or refresh it if it was already open).
+
+**"Developer mode" sounds scary.** It only lets your browser run extensions from a folder
+instead of the store. Some browsers show a warning about it now and then; you can close it.
+Everything deai does is in this repository for anyone to read.
+
+**Change settings later:** click the deai icon in the toolbar, then **Settings**.
+
+**Update:** download the new zip and put the new `deai` folder exactly where the old one
+was (replace it). Click the reload arrow on deai in your extensions page, then refresh
+LinkedIn. Same place, same settings; a different place counts as a new install.
+
+**Remove:** click **Remove** on deai in your extensions page, then delete the folder.
+
+A Chrome Web Store version is planned, which will make this a single click.
 
 ## Something's off?
 
