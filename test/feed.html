@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>deai test feed</title>
+  <link rel="stylesheet" href="../extension/src/content.css">
+  <style>
+    body { font: 14px/1.5 -apple-system, system-ui, sans-serif; background: #f4f2ee; margin: 0; padding: 24px; }
+    main { max-width: 560px; margin: 0 auto; }
+    .feed-shared-update-v2 { background: #fff; border-radius: 8px; box-shadow: 0 0 0 1px rgba(140,140,140,.2); padding: 14px 16px; margin-bottom: 8px; white-space: pre-line; }
+    .update-components-actor__title { font-weight: 600; margin-bottom: 6px; }
+    #note { color: #666; font-size: 12px; margin-bottom: 16px; }
+  </style>
+  <script src="chrome-stub.js"></script>
+</head>
+<body>
+<main>
+  <div id="note">Fake feed for testing deai offline. Change the dials in <a href="preview.html?page=popup">the popup preview</a>, then reload this page.</div>
+
+  <div class="feed-shared-update-v2" data-urn="urn:li:activity:1">
+    <div class="update-components-actor__title">Person A</div>
+    <div class="update-components-text">Last week I finally finished restoring my grandfather's old bike. It took me almost a year, mostly weekends, and way too many trips to the hardware store. My daughter painted the fenders. It's not perfect, the brakes still squeak, but we rode it to the bakery on Sunday.</div>
+  </div>
+
+  <div class="feed-shared-update-v2" data-urn="urn:li:activity:2">
+    <div class="update-components-actor__title">Person B</div>
+    <div class="update-components-text">We just open-sourced our AI agent framework. It plugs into any LLM and handles memory, tools and evaluation out of the box. Link in the comments.</div>
+  </div>
+
+  <div class="feed-shared-update-v2" data-urn="urn:li:activity:3">
+    <div class="update-components-actor__title">Person C</div>
+    <div class="update-components-text">Most people don't realize this.
+
+Consistency isn't just a habit. It's a superpower.
+
+Here's what I learned after 10 years in sales:
+
+✅ Show up every day
+✅ Listen more than you talk
+✅ Follow up — always
+
+The result? Trust — and trust compounds.
+
+In today's fast-paced world, the ones who unlock this win.
+
+Let that sink in.
+
+Agree? 👇</div>
+  </div>
+
+  <div class="feed-shared-update-v2" data-urn="urn:li:activity:5">
+    <div class="update-components-actor__title">Person E</div>
+    <div class="update-components-text">Great long read on onboarding remote hires in their first ninety days, with a checklist we're adapting for our own team: <a href="https://example.com/onboarding?utm_source=chatgpt.com">example.com/onboarding</a></div>
+  </div>
+
+  <div class="feed-shared-update-v2" data-urn="urn:li:activity:4">
+    <div class="update-components-actor__title">Person D</div>
+    <div class="update-components-text">We're hiring a senior product designer in Lisbon. You'd work with a small team on our booking flow and talk to customers every week. Send me a message if you're curious.</div>
+  </div>
+</main>
+
+<script src="../extension/src/settings.js"></script>
+<script src="../extension/src/signals.js"></script>
+<script src="../extension/src/detect.js"></script>
+<script src="../extension/src/selectors.js"></script>
+<script src="../extension/src/content.js"></script>
+</body>
+</html>

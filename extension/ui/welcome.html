@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to deai</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="screens.css">
+</head>
+<body class="welcome">
+  <header class="welcome-head">
+    <span class="wordmark"><i class="mark" aria-hidden="true"></i>deai</span>
+    <ol class="progress" aria-label="Setup progress">
+      <li data-for="1">Filters</li>
+      <li data-for="2">How it reads</li>
+      <li data-for="3">Done</li>
+    </ol>
+  </header>
+
+  <main>
+    <!-- Step 1 -->
+    <section class="step" data-step="1" aria-labelledby="t1">
+      <div class="hero">
+        <div class="step-title">
+          <h1 id="t1">Fewer robots.<br>More people.</h1>
+          <span class="sticker sticker--mint s1" aria-hidden="true">made with AI, sorry</span>
+          <span class="sticker sticker--ember s2" aria-hidden="true">no more carousels</span>
+        </div>
+        <p class="lede">Yes, we see the irony: deai uses AI to show you less AI. Pick how much you can stomach. You can change it any time from the smiley in your toolbar.</p>
+      </div>
+
+      <div class="split">
+        <div class="panel" id="filters"></div>
+        <div class="preview" aria-label="Preview with sample posts">
+          <p class="eyebrow">Preview</p>
+          <div id="samples" class="samples"></div>
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <span></span>
+        <button class="btn btn--lg" data-go="2">Continue</button>
+      </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="step" data-step="2" aria-labelledby="t2" hidden>
+      <div class="hero">
+        <div class="step-title">
+          <h1 id="t2">Fight AI<br>with AI?</h1>
+          <span class="sticker sticker--lavender s1" aria-hidden="true">your key, your call</span>
+        </div>
+        <p class="lede">Plain rules are free and catch the obvious stuff. An AI of your choice catches the sneaky stuff. Some are free, the rest cost pennies, paid straight to them. deai never sees your key or your feed.</p>
+      </div>
+
+      <div class="choices choices--big" role="radiogroup" aria-label="How deai reads posts">
+        <label class="choice">
+          <input type="radio" name="engine" value="basic" checked>
+          <span class="choice-title">Basic check <span class="choice-meta">Free</span></span>
+          <span class="choice-body">Hand-made rules, zero AI. Catches the “Agree? 👇” crowd. Nothing leaves your browser.</span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="engine" value="smart">
+          <span class="choice-title">Smart check <span class="badge">Recommended</span> <span class="choice-meta">Free or paid, you pick</span></span>
+          <span class="choice-body">A small AI reads each post with your own key and smells its own kind. Far fewer mistakes.</span>
+        </label>
+      </div>
+
+      <p class="aside"><span class="sticker sticker--tilt">hypocritical? yes</span> <span><b>An AI tool, built with AI, to hide AI.</b> At least this one works for you, and it will never post a carousel.</span></p>
+
+      <div id="connect" hidden></div>
+
+      <div class="step-nav">
+        <button class="btn btn--text" data-go="1">Back</button>
+        <span class="row">
+          <button class="btn btn--text" id="skip" hidden data-go="3">Skip for now</button>
+          <button class="btn btn--lg" id="next2" data-go="3">Continue</button>
+        </span>
+      </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="step" data-step="3" aria-labelledby="t3" hidden>
+      <div class="hero">
+        <div class="step-title">
+          <h1 id="t3">Welcome back,<br>humans</h1>
+          <span class="sticker s1" aria-hidden="true">no robots were harmed</span>
+        </div>
+        <p class="lede" id="doneLede">deai is now quietly folding away the thought leadership. Go read about someone’s new job like it’s 2015.</p>
+      </div>
+
+      <div class="panel pin">
+        <div class="pin-art" aria-hidden="true">
+          <div class="pin-bar"><span class="pin-url"></span><span class="pin-ico">⧉</span><span class="pin-puzzle">🧩</span></div>
+          <div class="pin-menu"><span class="wordmark"><i class="mark"></i>deai</span><span class="pin-pin">📌</span></div>
+        </div>
+        <div>
+          <h2>Keep deai one click away</h2>
+          <ol class="steps">
+            <li>Click the puzzle piece in your browser’s toolbar.</li>
+            <li>Click the pin next to deai.</li>
+            <li>Use the icon to change your filters. The number on it shows how many posts it hid.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn btn--text" data-go="2">Back</button>
+        <a class="btn btn--lg" href="https://www.linkedin.com/feed/" id="openLinkedIn">Open LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../src/settings.js"></script>
+  <script src="../src/signals.js"></script>
+  <script src="../src/detect.js"></script>
+  <script src="components.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

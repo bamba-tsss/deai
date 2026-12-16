@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>deai</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="screens.css">
+</head>
+<body class="popup">
+  <header class="popup-head">
+    <div>
+      <span class="wordmark"><i class="mark" aria-hidden="true"></i>deai</span>
+      <p class="popup-count" id="count" aria-live="polite"></p>
+    </div>
+    <label class="switch" title="Turn deai on or off">
+      <input type="checkbox" id="enabled" aria-label="deai on">
+      <span></span>
+    </label>
+  </header>
+
+  <section id="page" class="page-status" aria-live="polite"></section>
+
+  <main id="filters" class="popup-filters"></main>
+
+  <footer class="popup-foot">
+    <div id="engine" class="engine"></div>
+    <a href="options.html" target="_blank" class="btn btn--text" id="settingsLink">Settings</a>
+  </footer>
+
+  <script src="../src/settings.js"></script>
+  <script src="components.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

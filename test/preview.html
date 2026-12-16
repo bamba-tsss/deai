@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>deai preview</title>
+<!-- Dev only. Opens one of deai's screens with fake browser APIs:
+     preview.html?page=popup | welcome | options   (add #smart for the AI step) -->
+<script>
+  var page = new URLSearchParams(location.search).get("page") || "popup";
+  fetch("/extension/ui/" + page + ".html").then(function (r) { return r.text(); }).then(function (html) {
+    var inject = '<base href="/extension/ui/"><script src="/test/chrome-stub.js"><\/script>';
+    if (page === "popup") inject += "<style>html{background:#8a857c33;padding:24px}body.popup{border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);overflow:hidden}</style>";
+    document.open();
+    document.write(html.replace("<head>", "<head>" + inject));
+    document.close();
+  });
+</script>
