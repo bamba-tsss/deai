@@ -4,13 +4,13 @@
    No shadows, no gradients: things look cut out and placed, not rendered.
    Rule of thumb: black is for doing (buttons, outlines), colour is for meaning (stickers, reasons). */
 
-@font-face { font-family: "deai display"; font-weight: 900; src: local("HelveticaNeue-CondensedBlack"), local("Helvetica Neue Condensed Black"), local("AvenirNextCondensed-Heavy"), local("Impact"); }
+@font-face { font-family: "deai display"; font-weight: 900; src: local("Archivo ExtraCondensed Black"), local("ArchivoExtraCondensed-Black"), local("HelveticaNeue-CondensedBlack"), local("Helvetica Neue Condensed Black"), local("AvenirNextCondensed-Heavy"); }
 
 :root {
   /* paper and ink */
   --paper: #ffffff;
   --card: #ffffff;
-  --wash: #dceeff;      /* sky wash: big quiet bands */
+  --wash: #f6f1e7;      /* newsprint: warm paper for big quiet bands */
   --fill: #f2f2ef;      /* soft mist: tracks, empty states */
   --ink: #000000;
   --ink-2: #4d4d4d;
@@ -19,24 +19,26 @@
   --line-soft: #d6d6d2;
 
   /* stickers (always with black text on them, in light and dark mode) */
-  --mint: #55db9c;      /* human, kept, working */
-  --lavender: #e9ccff;  /* about AI */
-  --sun: #ffd731;       /* reads like AI, the deai mark */
-  --ember: #fb4903;     /* AI trace, problems */
-  --violet: #5c4ade;    /* focus */
-  --blue: #4da2ff;
+  --sprout: #3fd17f;    /* human, kept, switch on */
+  --lilac: #d6bfff;     /* about AI (topic) */
+  --butter: #ffdf6b;    /* reads like AI (writing) */
+  --tomato: #ff5b3a;    /* AI trace caught, errors */
+  --focus: #e8337f;     /* punch: focus ring only, same in both modes */
+  --flamingo: #ff8fb1;  /* the deai mark and brand moments only */
+  --flamingo-wash: #ffe6ee;
+  --lilac-wash: #f1e8ff;
   --sticker-ink: #000000;
 
   /* soft versions for message backgrounds */
-  --mint-wash: #dcf7ea;
-  --sun-wash: #fff5c7;
-  --ember-wash: #ffe3d6;
+  --sprout-wash: #ddf6e6;
+  --butter-wash: #fff5cf;
+  --tomato-wash: #ffe4dc;
 
   /* action */
   --act: #000000;
   --act-ink: #ffffff;
 
-  --display: "deai display", "Helvetica Neue", Impact, "Arial Narrow", sans-serif;
+  --display: "deai display", "Archivo ExtraCondensed", "Helvetica Neue", "Arial Narrow", sans-serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
@@ -46,7 +48,7 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   /* the mark: a smiling sticker */
-  --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14.6' fill='%23ffd731' stroke='%23000' stroke-width='2.2'/%3E%3Cellipse cx='11.6' cy='13' rx='1.7' ry='2.5'/%3E%3Cellipse cx='20.4' cy='13' rx='1.7' ry='2.5'/%3E%3Cpath d='M9.8 18.6c3.4 4.6 9 4.6 12.4 0' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E");
+  --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cg transform='rotate(-8 64 64)' stroke-linejoin='round'%3E%3Cpath d='M56 24H38A14 14 0 0 0 24 38V90A14 14 0 0 0 38 104H90A14 14 0 0 0 104 90V60Z' fill='%23ffffff' stroke='%23ffffff' stroke-width='32'/%3E%3Cpath d='M56 24H38A14 14 0 0 0 24 38V90A14 14 0 0 0 38 104H90A14 14 0 0 0 104 90V60Z' fill='%23000000' stroke='%23000000' stroke-width='16'/%3E%3Cpath d='M56 24H38A14 14 0 0 0 24 38V90A14 14 0 0 0 38 104H90A14 14 0 0 0 104 90V60Z' fill='%23ff8fb1'/%3E%3Cpath d='M56 24L104 60L82.88 66.16A14 14 0 0 1 65.52 56.64Z' fill='%23ffffff' stroke='%23000000' stroke-width='8'/%3E%3C/g%3E%3C/svg%3E");
 
   color-scheme: light;
 }
@@ -55,17 +57,19 @@
   :root {
     --paper: #121212;
     --card: #1b1b1b;
-    --wash: #18263a;
+    --wash: #201d18;
     --fill: #262626;
     --ink: #f6f5f1;
     --ink-2: #bdbbb5;
     --ink-3: #95938d;
     --line: #f6f5f1;
     --line-soft: #3a3a38;
-    --mint-wash: #183326;
-    --sun-wash: #362e10;
-    --ember-wash: #3d1e12;
-    --violet: #a89cff;
+    --sprout-wash: #16301f;
+    --butter-wash: #332a10;
+    --tomato-wash: #3b1c14;
+    --focus: #e8337f;
+    --flamingo-wash: #35202a;
+    --lilac-wash: #261f36;
     --act: #f6f5f1;
     --act-ink: #000000;
     color-scheme: dark;
@@ -84,20 +88,20 @@ p { margin: 0; }
 a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 code { font-family: var(--mono); font-size: 0.86em; padding: 1px 6px; border-radius: 6px; background: var(--fill); }
-:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; border-radius: 8px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
 
 .muted { color: var(--ink-2); }
 .small { font-size: 12.5px; line-height: 1.45; }
 
 /* ---------- mark + wordmark ---------- */
-.mark { display: inline-block; flex: none; width: 24px; height: 24px; background: var(--mark) center / contain no-repeat; transform: rotate(-10deg); }
-.wordmark { display: inline-flex; align-items: center; gap: 7px; font: 900 22px/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; color: var(--ink); }
+.mark { display: inline-block; flex: none; width: 24px; height: 24px; background: var(--mark) center / contain no-repeat; }
+.wordmark { display: inline-flex; align-items: center; gap: 7px; font: 900 24px/1 var(--display); text-transform: lowercase; letter-spacing: 0; color: var(--ink); }
 
 /* ---------- stickers (labels with meaning) ---------- */
-.sticker { display: inline-flex; align-items: center; gap: 4px; padding: 1px 9px; border: 1px solid var(--sticker-ink); border-radius: 999px; background: var(--sun); color: var(--sticker-ink); font: 700 11px/18px var(--sans); letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
-.sticker--mint { background: var(--mint); }
-.sticker--lavender { background: var(--lavender); }
-.sticker--ember { background: var(--ember); }
+.sticker { display: inline-flex; align-items: center; gap: 4px; padding: 1px 9px; border: 1px solid var(--sticker-ink); border-radius: 999px; background: var(--butter); color: var(--sticker-ink); font: 700 11px/18px var(--sans); letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
+.sticker--sprout { background: var(--sprout); }
+.sticker--lilac { background: var(--lilac); }
+.sticker--tomato { background: var(--tomato); }
 .sticker--plain { background: var(--card); color: var(--ink); border-color: var(--line); }
 .sticker--tilt { transform: rotate(-3deg); }
 
@@ -124,9 +128,9 @@ code { font-family: var(--mono); font-size: 0.86em; padding: 1px 6px; border-rad
 .switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
 .switch span { position: absolute; inset: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--card); transition: background-color 160ms var(--ease); pointer-events: none; }
 .switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); transition: transform 200ms var(--ease), background-color 160ms; }
-.switch input:checked + span { background: var(--mint); border-color: var(--sticker-ink); }
+.switch input:checked + span { background: var(--sprout); border-color: var(--sticker-ink); }
 .switch input:checked + span::after { transform: translateX(20px); background: var(--sticker-ink); }
-.switch input:focus-visible + span { outline: 2px solid var(--violet); outline-offset: 2px; }
+.switch input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* ---------- dial (segmented control) ---------- */
 .dial { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -137,7 +141,7 @@ code { font-family: var(--mono); font-size: 0.86em; padding: 1px 6px; border-rad
 .dial label:hover { color: var(--ink); }
 .dial input { position: absolute; opacity: 0; pointer-events: none; }
 .dial input:checked + label { color: var(--act-ink); }
-.dial input:focus-visible + label { outline: 2px solid var(--violet); outline-offset: 1px; }
+.dial input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 1px; }
 .dial-help { min-height: 2.9em; margin-top: 8px; color: var(--ink-2); font-size: 12.5px; line-height: 1.45; }
 .dial[data-disabled="true"] { opacity: 0.4; pointer-events: none; }
 
@@ -153,11 +157,11 @@ code { font-family: var(--mono); font-size: 0.86em; padding: 1px 6px; border-rad
 .choice:hover { border-color: var(--line); }
 .choice input { position: absolute; left: 18px; top: 18px; width: 17px; height: 17px; margin: 0; accent-color: var(--ink); }
 .choice:has(input:checked) { border-color: var(--line); background: var(--wash); }
-.choice:has(input:focus-visible) { outline: 2px solid var(--violet); outline-offset: 2px; }
+.choice:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
 .choice-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 700; }
 .choice-meta { margin-left: auto; color: var(--ink-2); font-weight: 500; font-size: 12.5px; white-space: nowrap; }
 .choice-body { display: block; margin-top: 3px; color: var(--ink-2); font-size: 13px; }
-.badge { display: inline-block; padding: 0 8px; border: 1px solid var(--sticker-ink); border-radius: 999px; background: var(--sun); color: var(--sticker-ink); font: 700 10.5px/18px var(--sans); letter-spacing: 0.04em; text-transform: uppercase; transform: rotate(-3deg); }
+.badge { display: inline-block; padding: 0 8px; border: 1px solid var(--sticker-ink); border-radius: 999px; background: var(--butter); color: var(--sticker-ink); font: 700 10.5px/18px var(--sans); letter-spacing: 0.04em; text-transform: uppercase; transform: rotate(-3deg); }
 
 /* ---------- fields ---------- */
 .field { display: grid; gap: 6px; }
@@ -168,7 +172,7 @@ code { font-family: var(--mono); font-size: 0.86em; padding: 1px 6px; border-rad
   font: 14px var(--sans); transition: box-shadow 140ms;
 }
 .input::placeholder { color: var(--ink-3); }
-.input:focus { outline: none; box-shadow: 0 0 0 2px var(--violet); }
+.input:focus { outline: none; box-shadow: 0 0 0 2px var(--focus); }
 .input--mono { font-family: var(--mono); font-size: 13px; letter-spacing: 0.01em; }
 .input-row { display: flex; gap: 8px; }
 .input-row .input { flex: 1; }
@@ -176,14 +180,14 @@ code { font-family: var(--mono); font-size: 0.86em; padding: 1px 6px; border-rad
 /* ---------- status messages ---------- */
 .status { display: flex; gap: 10px; align-items: flex-start; padding: 11px 14px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); font-size: 13px; line-height: 1.45; }
 .status::before { flex: none; width: 20px; height: 20px; border: 1px solid var(--sticker-ink); border-radius: 50%; display: grid; place-items: center; color: var(--sticker-ink); font: 800 11px/18px var(--sans); text-align: center; }
-.status--ok { background: var(--mint-wash); }
-.status--ok::before { content: "✓"; background: var(--mint); }
-.status--error { background: var(--ember-wash); }
-.status--error::before { content: "!"; background: var(--ember); }
+.status--ok { background: var(--sprout-wash); }
+.status--ok::before { content: "✓"; background: var(--sprout); }
+.status--error { background: var(--tomato-wash); }
+.status--error::before { content: "!"; background: var(--tomato); }
 .status--info { background: var(--fill); border-color: var(--line-soft); color: var(--ink-2); }
 .status--info::before { content: ""; width: 16px; height: 16px; margin: 2px; border: 2px solid var(--ink-3); border-top-color: transparent; background: none; animation: spin 700ms linear infinite; }
-.status--hint { background: var(--sun-wash); }
-.status--hint::before { content: "i"; background: var(--sun); font-family: Georgia, serif; font-style: italic; }
+.status--hint { background: var(--butter-wash); }
+.status--hint::before { content: "i"; background: var(--butter); font-family: Georgia, serif; font-style: italic; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- numbered steps ---------- */
@@ -194,8 +198,8 @@ code { font-family: var(--mono); font-size: 0.86em; padding: 1px 6px; border-rad
 
 /* ---------- chips input ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 44px; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); cursor: text; }
-.chips:focus-within { box-shadow: 0 0 0 2px var(--violet); }
-.chip { display: inline-flex; align-items: center; gap: 2px; padding: 1px 3px 1px 11px; border: 1px solid var(--sticker-ink); border-radius: 999px; background: var(--lavender); color: var(--sticker-ink); font-size: 13px; font-weight: 600; }
+.chips:focus-within { box-shadow: 0 0 0 2px var(--focus); }
+.chip { display: inline-flex; align-items: center; gap: 2px; padding: 1px 3px 1px 11px; border: 1px solid var(--sticker-ink); border-radius: 999px; background: var(--lilac); color: var(--sticker-ink); font-size: 13px; font-weight: 600; }
 .chip button { width: 20px; height: 20px; border: 0; border-radius: 50%; background: transparent; color: var(--sticker-ink); font-size: 15px; line-height: 1; cursor: pointer; }
 .chip button:hover { background: rgba(0, 0, 0, 0.12); }
 .chips input { flex: 1; min-width: 120px; border: 0; outline: 0; background: transparent; color: var(--ink); font: 14px var(--sans); padding: 4px; }

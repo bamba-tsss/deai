@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>deai: a sticker with its corner folded over</title>
+  <!-- deai master icon. Folded sticker, tilted -8deg (tilt is part of the artwork).
+       Layers, outside in: white die-cut border (reads on dark toolbars),
+       black outline (reads on light toolbars), flamingo body, white folded flap.
+       Bottom-right quarter is left plain: the toolbar counter badge sits there. -->
+  <g transform="rotate(-8 64 64)" stroke-linejoin="round">
+    <!-- die-cut: 16 units of white outside the body -->
+    <path d="M56 24H38A14 14 0 0 0 24 38V90A14 14 0 0 0 38 104H90A14 14 0 0 0 104 90V60Z" fill="#ffffff" stroke="#ffffff" stroke-width="32"/>
+    <!-- outline: 8 units of black outside the body -->
+    <path d="M56 24H38A14 14 0 0 0 24 38V90A14 14 0 0 0 38 104H90A14 14 0 0 0 104 90V60Z" fill="#000000" stroke="#000000" stroke-width="16"/>
+    <!-- body: the sticker face, corner already lifted -->
+    <path d="M56 24H38A14 14 0 0 0 24 38V90A14 14 0 0 0 38 104H90A14 14 0 0 0 104 90V60Z" fill="#ff8fb1"/>
+    <!-- flap: the lifted corner, white back side showing, its rounded tip mirrored over the fold.
+         The fold line is off 45deg on purpose: a peel, not a document dog-ear -->
+    <path d="M56 24L104 60L82.88 66.16A14 14 0 0 1 65.52 56.64Z" fill="#ffffff" stroke="#000000" stroke-width="8"/>
+  </g>
+</svg>

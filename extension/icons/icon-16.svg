@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <title>deai: a sticker with its corner folded over (16px)</title>
+  <!-- Hand-tuned 16px version of icon.svg, for icon16.png only.
+       Drawn upright on the pixel grid: a -8deg turn at 16px only blurs the 1px outline,
+       so here the off-45deg peel carries the "placed by hand" feel.
+       1px white die-cut, 1px black outline, 12px flamingo body, folded flap top-right.
+       Bottom-right stays plain for the toolbar counter badge. -->
+  <path d="M7 2H4A2 2 0 0 0 2 4V12A2 2 0 0 0 4 14H12A2 2 0 0 0 14 12V7.4Z" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M7 2H4A2 2 0 0 0 2 4V12A2 2 0 0 0 4 14H12A2 2 0 0 0 14 12V7.4Z" fill="#000000" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M7 2H4A2 2 0 0 0 2 4V12A2 2 0 0 0 4 14H12A2 2 0 0 0 14 12V7.4Z" fill="#ff8fb1"/>
+  <path d="M7 2L14 7.4L8.8 8.9Z" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

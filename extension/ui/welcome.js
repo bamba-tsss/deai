@@ -16,7 +16,7 @@ var SAMPLES = [
     "Big week for us. We moved into the new space on Rua das Flores, hired two junior designers and shipped the clinic booking redesign. The team did the research by sitting in the waiting room for three days talking to patients. We tried an AI note-taker once but went back to paper notebooks. Thanks to everyone who carried furniture on Saturday." }
 ];
 
-var STICKER = { topic: "sticker--lavender", writing: "", trace: "sticker--ember" };
+var STICKER = { topic: "sticker--lilac", writing: "", trace: "sticker--tomato" };
 var REASON = { topic: "About AI", writing: "Reads like AI", trace: "AI trace" };
 var settings = null;
 

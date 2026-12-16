@@ -280,7 +280,7 @@ function setBadge(tabId) {
   var n = tabCounts[tabId] || 0;
   chrome.action.setBadgeText({ tabId: tabId, text: n ? String(n > 99 ? "99+" : n) : "" });
 }
-chrome.action.setBadgeBackgroundColor({ color: "#2E5E4E" });
+chrome.action.setBadgeBackgroundColor({ color: "#000000" });
 if (chrome.action.setBadgeTextColor) chrome.action.setBadgeTextColor({ color: "#FFFFFF" });
 
 function countHidden(tabId) {
