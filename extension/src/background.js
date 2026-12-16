@@ -35,9 +35,10 @@ function fail(code, detail) {
 
 var TIMEOUT_MS = 15000;
 
+var currentTimeout = TIMEOUT_MS; // the connection test allows longer, see ask()
 function post(url, headers, body, providerId) {
   var ctrl = new AbortController();
-  var timer = setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS);
+  var timer = setTimeout(function () { ctrl.abort(); }, currentTimeout);
   return fetch(url, { method: "POST", signal: ctrl.signal, headers: Object.assign({ "content-type": "application/json" }, headers), body: JSON.stringify(body) })
     .finally(function () { clearTimeout(timer); })
     .catch(function (e) {
@@ -96,7 +97,15 @@ var CALLERS = {
   gemini: function (key, model, prompt) {
     return post("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent",
       { "x-goog-api-key": key },
-      { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }, "gemini")
+      // Gemini Flash thinks at "medium" by default, which can take longer than our wait.
+      // Scoring one post needs little thought, so ask for "low"; drop it if a model refuses the setting.
+      { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", thinkingConfig: { thinkingLevel: /lite/.test(model) ? "minimal" : "low" } } }, "gemini")
+      .catch(function (e) {
+        if (!/thinking/i.test(e.message || "")) throw e;
+        return post("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent",
+          { "x-goog-api-key": key },
+          { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }, "gemini");
+      })
       .then(function (d) {
         // Newer Gemini models can return "thought" parts before the answer; keep the answer text only.
         var c = (d.candidates || [])[0];
@@ -207,7 +216,7 @@ function newest(ids, re) {
 }
 var foundModels = {}; // provider -> model we discovered this session
 
-function ask(providerId, key, model, text) {
+function ask(providerId, key, model, text, isTest) {
   var p = DEAI_PROVIDERS[providerId];
   if (!p || providerId === "none") return Promise.reject(fail("unknown", "no provider"));
   if (p.needsKey && !key) return Promise.reject(fail("no_key"));
@@ -215,14 +224,19 @@ function ask(providerId, key, model, text) {
   var useModel = model || foundModels[providerId] || p.defaultModel;
   return chrome.permissions.contains({ origins: [p.origin] }).then(function (ok) {
     if (!ok) throw fail("permission");
-    function call(m) { return queued(function () { return CALLERS[providerId](key, m, prompt); }); }
+    // The connection test skips the line of feed posts and waits a bit longer.
+    function call(m) {
+      if (isTest) { currentTimeout = 30000; return CALLERS[providerId](key, m, prompt).finally(function () { currentTimeout = TIMEOUT_MS; }); }
+      return queued(function () { return CALLERS[providerId](key, m, prompt); });
+    }
     // Busy service (error 503): wait and try twice more, then try a lighter, less busy model.
     function callPatiently(m) {
       return call(m)
         .catch(function (e) { if (e.code !== "busy") throw e; return wait(1500).then(function () { return call(m); }); })
         .catch(function (e) { if (e.code !== "busy") throw e; return wait(4000).then(function () { return call(m); }); })
         .catch(function (e) {
-          if (e.code !== "busy" || model || !LITE[providerId]) throw e;
+          // Still busy, or too slow: try the lighter, faster model.
+          if ((e.code !== "busy" && e.code !== "timeout") || model || !LITE[providerId]) throw e;
           return findLite(providerId, key).then(function (lite) {
             if (!lite || lite === m) throw e;
             return call(lite).then(function (r) { foundModels[providerId] = lite; return r; });
@@ -308,7 +322,7 @@ chrome.runtime.onMessage.addListener(function (msg, sender, reply) {
       if (tabId != null) { tabCounts[tabId] = 0; setBadge(tabId); }
       break;
     case "testConnection": // checks a provider + key BEFORE they are saved
-      ask(msg.provider, msg.key, msg.model, SAMPLE).then(
+      ask(msg.provider, msg.key, msg.model, SAMPLE, true).then(
         function (v) { reply({ ok: true, verdict: v }); },
         function (e) { reply({ ok: false, code: e.code || "unknown", detail: e.message }); });
       return true;

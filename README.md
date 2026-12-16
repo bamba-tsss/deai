@@ -36,7 +36,7 @@ Works in Chrome, Brave, Edge, Arc, Opera and any Chromium browser.
 | Service | Default model | Tested on a real feed? |
 |---|---|---|
 | Anthropic (Claude) | Claude Haiku 5.5 | ✅ yes |
-| Google Gemini | newest Gemini Flash | ✅ yes (free tier) |
+| Google Gemini | Gemini 3.5 Flash-Lite | ✅ yes (free tier) |
 | OpenAI | GPT-6 Luna | ⚠️ key check only. Help wanted! |
 | OpenRouter | Gemini 3.8 Flash | ❓ not yet. Help wanted! |
 | Ollama | Llama 3.2 | ❓ not yet. Help wanted! |

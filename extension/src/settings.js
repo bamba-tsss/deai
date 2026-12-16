@@ -68,9 +68,9 @@ var DEAI_PROVIDERS = {
   },
   gemini: {
     name: "Gemini", company: "Google", needsKey: true,
-    defaultModel: "gemini-flash-latest", modelLabel: "Gemini Flash (newest)",
+    defaultModel: "gemini-3.5-flash-lite", modelLabel: "Gemini 3.5 Flash-Lite",
     origin: "https://generativelanguage.googleapis.com/*",
-    keyPattern: /^AIza/, keyPlaceholder: "AIza…",
+    keyPattern: /^(AQ\.|AIza)/, keyPlaceholder: "AQ.…", // new Google keys start with AQ., older ones with AIza
     keyUrl: "https://aistudio.google.com/apikey",
     cost: "Free tier available",
     blurb: "Has a free tier. Google may use free-tier text to improve its products.",

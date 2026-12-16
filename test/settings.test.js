@@ -36,6 +36,7 @@ test("keys: provider is detected from the key's first letters", () => {
   assert.strictEqual(S.deaiDetectProvider("sk-ant-api03-abc"), "anthropic");
   assert.strictEqual(S.deaiDetectProvider("sk-or-v1-abc"), "openrouter");
   assert.strictEqual(S.deaiDetectProvider("AIzaSyabc"), "gemini");
+  assert.strictEqual(S.deaiDetectProvider("AQ.Ab8FAKEabc"), "gemini");
   assert.strictEqual(S.deaiDetectProvider("sk-proj-abc"), "openai");
   assert.strictEqual(S.deaiDetectProvider("hello"), null);
 });

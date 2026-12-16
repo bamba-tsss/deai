@@ -143,7 +143,7 @@ function deaiStatus(kind, message, action) {
 // The service's own words, tucked away: useful for fixing things or reporting a bug.
 // Anything that looks like a key is blanked out first.
 function deaiErrorDetail(company, detail) {
-  var clean = String(detail).replace(/(AIza|sk-|sk_)[\w-]{8,}/g, "[key hidden]").slice(0, 400);
+  var clean = String(detail).replace(/(AQ\.|AIza|sk-|sk_)[\w.-]{8,}/g, "[key hidden]").slice(0, 400);
   return h("details", { class: "error-detail" }, [
     h("summary", { text: "What " + company + " said" }),
     h("code", { text: clean })
